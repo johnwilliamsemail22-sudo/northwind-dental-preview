@@ -655,6 +655,15 @@ footer.site-footer{background:#041e3a;color:#fff;padding:4.5rem 0 2.5rem}
   });
   mainNav.addEventListener("click", function(e){ if (e.target.closest("a")) { mainNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); } });
 
+  /* hero video: start past the burned-in title card, loop from there */
+  var hv = document.querySelector(".hero-media video");
+  if (hv) {
+    hv.removeAttribute("loop");
+    var heroStart = function(){ if (hv.currentTime < 8) { try { hv.currentTime = 8; } catch(e){} } if (hv.paused && hv.play) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function(){}); } };
+    hv.addEventListener("loadedmetadata", function(){ if (hv.currentTime < 8) hv.currentTime = 8; });
+    hv.addEventListener("ended", heroStart);
+    if (hv.readyState >= 1 && hv.currentTime < 8) { try { hv.currentTime = 8; } catch(e){} }
+  }
   /* hero entrance */
   var hero = document.getElementById("hero");
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add("played"); }); });
